@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Forever Love – Happy Valentine's Day ❤️</title>
+    <style>
+        :root {
+            --pink: #ff69b4;
+            --red: #e63946;
+            --dark-red: #d00000;
+            --soft-pink: #ffebee;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--soft-pink), #fff0f5);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float 8s linear infinite;
+            opacity: 0.6;
+        }
+
+        .big-heart {
+            font-size: 3rem;
+            animation-duration: 12s;
+            opacity: 0.4;
+        }
+
+        @keyframes float {
+            0%   { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-15vh) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1, h2 {
+            color: var(--red);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.05); }
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            margin: 50px 0;
+            padding: 30px;
+            border-radius: 16px;
+            background: rgba(255, 240, 245, 0.6);
+            border: 2px dashed var(--pink);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+            background: var(--dark-red);
+        }
+
+        .love-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .love-list li {
+            background: white;
+            margin: 12px 0;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            font-size: 1.15rem;
+            position: relative;
+        }
+
+        .love-list li::before {
+            content: "❤️";
+            margin-right: 12px;
+            font-size: 1.4rem;
+        }
+
+        .letter {
+            font-family: 'Georgia', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            text-align: center;
+            padding: 40px 20px;
+            background: #fffaf0;
+            border: 8px solid #ffe4e1;
+            border-radius: 16px;
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .letter::before, .letter::after {
+            content: "❝";
+            font-size: 5rem;
+            color: var(--pink);
+            opacity: 0.2;
+            position: absolute;
+        }
+
+        .letter::before { top: -20px; left: 20px; }
+        .letter::after  { bottom: -40px; right: 20px; transform: rotate(180deg); }
+
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .photo-placeholder {
+            width: 220px;
+            height: 220px;
+            background: #f8d7da;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #666;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        /* Confetti */
+        #confetti {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .particle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: fall 4s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translate(var(--tx), 120vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+<div id="confetti"></div>
+
+<div class="music-toggle">
+    <button class="btn" id="musicBtn" style="padding:10px 20px; font-size:1rem;">Play Romantic Music ♫</button>
+</div>
+
+<div class="container">
+    <h1>Happy Valentine's Day, My Sweetheart!</h1>
+    <p class="intro">
+        From your love Legend with all my love ❤️<br>
+        Today (and every day) I celebrate you – the most beautiful part of my life.
+    </p>
+
+    <button class="btn" id="startJourney">Open Our Love Journey →</button>
+
+    <div class="section" id="sec1">
+        <h2>Why I Love You So Much</h2>
+        <ul class="love-list">
+            <li>Your smile lights up even my worst days</li>
+            <li>The way you laugh at my silly jokes (even when they're not funny)</li>
+            <li>How you always know when I need a hug</li>
+            <li>Your beautiful heart – kind, caring, and full of love</li>
+            <li>The little texts that make me smile in the middle of a busy day</li>
+            <li>Just being next to you feels like home</li>
+            <li>You're my best friend, my love, my everything</li>
+            <!-- Add or change these as you like -->
+        </ul>
+    </div>
+
+    <div class="section" id="sec2">
+        <h2>My Love Letter to You</h2>
+        <div class="letter">
+            My Dearest,<br><br>
+
+            Every moment with you feels like a gift. You've turned ordinary days into beautiful memories and tough times into moments we conquered together. I don't just love you for who you are today – I love who you've helped me become.<br><br>
+
+            Thank you for choosing me, for believing in us, for every laugh, every late-night talk, every quiet moment when words weren't needed.<br><br>
+
+            I promise to keep choosing you, to keep loving you fiercely, gently, and completely – today, tomorrow, and for all the Valentine's Days to come.<br><br>
+
+            Forever yours,<br>
+           Legend ❤️ 
+        </div>
+    </div>
+
+    <div class="section" id="sec3">
+        <h2>Our Beautiful Moments</h2>
+        <div class="photos">
+            <div class="photo-placeholder">Add your favorite photo of us here! 💕</div>
+            <div class="photo-placeholder">Another special memory... 📸</div>
+            <div class="photo-placeholder">You being cute as always 😍</div>
+        </div>
+        <p style="text-align:center; margin-top:20px; font-style:italic;">
+            <!--(Tip: Replace the placeholders with real <code>&lt;img src="your-photo.jpg"&gt;</code> tags!)-->
+        </p>
+    </div>
+
+    <div style="text-align:center; margin:60px 0; font-size:1.4rem; color:var(--red);">
+        I love you more than yesterday,<br>but less than tomorrow 🌹
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="Valentine\WhatsApp Audio 2026-02-14 at 3.08.28 AM.mpeg" type="audio/mpeg">
+    <!-- You can replace with any free romantic instrumental URL -->
+    Your browser does not support the audio element.
+</audio>
+
+<script>
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = Math.random() > 0.8 ? '💖' : '❤️';
+        if (Math.random() > 0.7) heart.classList.add('big-heart');
+        
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 6 + 8) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        
+        document.getElementById('heartsBg').appendChild(heart);
+        setTimeout(() => heart.remove(), 15000);
+    }
+    setInterval(createHeart, 400);
+
+    // Reveal sections one by one
+    const sections = document.querySelectorAll('.section');
+    let index = 0;
+
+    document.getElementById('startJourney').addEventListener('click', () => {
+        if (index < sections.length) {
+            sections[index].classList.add('visible');
+            createConfetti(80);
+            index++;
+        }
+    });
+
+    // Confetti
+    function createConfetti(count = 100) {
+        const container = document.getElementById('confetti');
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.background = ['#ff3366', '#ff6b6b', '#ffcc33', '#ccff33'][Math.floor(Math.random()*4)];
+            p.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+            p.style.setProperty('--tx', (Math.random() * 400 - 200) + 'px');
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 5000);
+        }
+    }
+
+    // Music toggle
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let playing = false;
+
+    musicBtn.addEventListener('click', () => {
+        if (playing) {
+            music.pause();
+            musicBtn.textContent = 'Play Romantic Music ♫';
+        } else {
+            music.play().catch(() => alert("Click anywhere on page first if music doesn't start (browser policy)"));
+            musicBtn.textContent = 'Pause Music ♫';
+        }
+        playing = !playing;
+    });
+
+    // First click anywhere to allow audio
+    document.body.addEventListener('click', function enableAudio() {
+        music.volume = 0.3;
+        document.body.removeEventListener('click', enableAudio);
+    }, { once: true });
+</script>
+</body>
+</html>
